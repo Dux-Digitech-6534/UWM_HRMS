@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.bak*
+*.orig
+.DS_Store
+*.egg-info/
+node_modules/
+frontend/tsconfig.tsbuildinfo
+uwm_hrms_mobile/public/frontend/
+# Android shell build output and local SDK path
+android-shell/android/.gradle/
+android-shell/android/build/
+android-shell/android/app/build/
+android-shell/android/capacitor-cordova-android-plugins/build/
+android-shell/android/local.properties
+# signing keys and secrets never go to git
+*.jks
+*.keystore
+signing.properties
+.env

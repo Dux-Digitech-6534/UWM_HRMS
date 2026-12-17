@@ -1,0 +1,17 @@
+[pre_model_sync]
+# Patches added in this section will be executed before doctypes are migrated
+# Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
+
+[post_model_sync]
+# Patches added in this section will be executed after doctypes are migrated
+uwm_hrms_mobile.patches.uwm_hrms_setup
+uwm_hrms_mobile.patches.uwm_hrms_leave_md_workflow
+uwm_hrms_mobile.patches.uwm_hrms_late_early_email
+uwm_hrms_mobile.patches.uwm_hrms_attendance_regularization_email
+uwm_hrms_mobile.patches.uwm_hrms_late_early_hr_stage_email
+uwm_hrms_mobile.patches.uwm_hrms_late_early_email_buttons
+uwm_hrms_mobile.patches.uwm_hrms_email_subject_no_raw_id
+uwm_hrms_mobile.patches.uwm_hrms_attendance_location_fields
+uwm_hrms_mobile.patches.uwm_hrms_employee_project_field
+uwm_hrms_mobile.patches.uwm_hrms_project_whatsapp_field
+uwm_hrms_mobile.patches.uwm_hrms_employee_live_face_check_field

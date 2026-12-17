@@ -1,0 +1,205 @@
+export const API = {
+  login: "uwm_hrms_mobile.api.login",
+  getSessionUser: "uwm_hrms_mobile.api.get_session_user",
+  capabilities: "uwm_hrms_mobile.api.capabilities",
+  getEmployeeProfile: "uwm_hrms_mobile.api.get_employee_profile",
+  getDashboard: "uwm_hrms_mobile.api.get_dashboard",
+  getTodayAttendanceStatus: "uwm_hrms_mobile.api.get_today_attendance_status",
+  checkMyGeofence: "uwm_hrms_mobile.api.check_my_geofence",
+  myLastPunchPlace: "uwm_hrms_mobile.api.my_last_punch_place",
+  markAttendance: "uwm_hrms_mobile.api.mark_attendance",
+  livenessStart: "uwm_hrms_mobile.api.liveness_start",
+  getAttendanceHistory: "uwm_hrms_mobile.api.get_attendance_history",
+  getAttendanceCalendar: "uwm_hrms_mobile.api.get_attendance_calendar",
+  changeEmployeeAttendance: "uwm_hrms_mobile.api.change_employee_attendance",
+  markEmployeeAbsentTwoDays: "uwm_hrms_mobile.api.mark_employee_absent_two_days",
+  getFaceStatus: "uwm_hrms_mobile.api.get_face_status",
+  registerEmployeeFace: "uwm_hrms_mobile.api.register_employee_face",
+  registerMyFace: "uwm_hrms_mobile.face_approval.register_my_face",
+  getPendingFaceApprovals: "uwm_hrms_mobile.face_approval.get_pending_face_approvals",
+  decideFaceApproval: "uwm_hrms_mobile.face_approval.decide_face_approval",
+  updateEmployeeFace: "uwm_hrms_mobile.api.update_employee_face",
+  getLocations: "uwm_hrms_mobile.api.get_locations",
+  getStaffLocations: "uwm_hrms_mobile.api.get_staff_locations",
+  addRegularizationReason: "uwm_hrms_mobile.api.add_regularization_reason",
+  getStaffRequests: "uwm_hrms_mobile.api.get_staff_requests",
+  getMyDecisions:"uwm_hrms_mobile.api.get_my_decisions",
+  getTeamLeaves: "uwm_hrms_mobile.api.get_team_leaves",
+  hodCancelLeave: "uwm_hrms_mobile.api.hod_cancel_leave",
+  saveLocation: "uwm_hrms_mobile.api.save_location",
+  deleteLocation: "uwm_hrms_mobile.api.delete_location",
+  assignEmployeeLocation: "uwm_hrms_mobile.api.assign_employee_location",
+  removeEmployeeLocation: "uwm_hrms_mobile.api.remove_employee_location",
+  setEmployeeLocationRadius: "uwm_hrms_mobile.api.set_employee_location_radius",
+  getEmployeeLocations: "uwm_hrms_mobile.api.get_employee_locations",
+  getLeaveDashboard: "uwm_hrms_mobile.api.get_leave_dashboard",
+  getLeaveTypes: "uwm_hrms_mobile.api.get_leave_types",
+  applyLeave: "uwm_hrms_mobile.api.apply_leave",
+  getLeaveWhatsapp: "uwm_hrms_mobile.api.get_leave_whatsapp",
+  getRequestWhatsapp: "uwm_hrms_mobile.api.get_request_whatsapp",
+  getMyLeaves: "uwm_hrms_mobile.api.get_my_leaves",
+  cancelLeave: "uwm_hrms_mobile.api.cancel_leave",
+  updateLeave: "uwm_hrms_mobile.api.update_leave",
+  getPendingLeaves: "uwm_hrms_mobile.api.get_pending_leaves",
+  getOnLeaveToday: "uwm_hrms_mobile.api.get_on_leave_today",
+  approveLeave: "uwm_hrms_mobile.api.approve_leave",
+  rejectLeave: "uwm_hrms_mobile.api.reject_leave",
+  getNotifications: "uwm_hrms_mobile.api.get_notifications",
+  getEmployeeList: "uwm_hrms_mobile.api.get_employee_list",
+  getApproversOverview: "uwm_hrms_mobile.api.get_approvers_overview",
+  getLeavePolicy: "uwm_hrms_mobile.api.get_leave_policy",
+  saveLeaveType: "uwm_hrms_mobile.api.save_leave_type",
+  getShiftPolicies: "uwm_hrms_mobile.api.get_shift_policies",
+  saveShiftPolicy: "uwm_hrms_mobile.api.save_shift_policy",
+  getRegularizations: "uwm_hrms_mobile.api.get_regularizations",
+  getRegularizationDetail: "uwm_hrms_mobile.api.get_regularization_detail",
+  decideRegularization: "uwm_hrms_mobile.api.decide_regularization",
+  applyLateEarly: "uwm_hrms_mobile.api.apply_late_early",
+  getMyLateEarly: "uwm_hrms_mobile.api.get_my_late_early",
+  cancelLateEarly: "uwm_hrms_mobile.api.cancel_late_early",
+  getPendingLateEarly: "uwm_hrms_mobile.api.get_pending_late_early",
+  getPendingLateEarlyHr: "uwm_hrms_mobile.api.get_pending_late_early_hr",
+  decideLateEarly: "uwm_hrms_mobile.api.decide_late_early",
+  requestAttendanceRegularization: "uwm_hrms_mobile.api.request_attendance_regularization",
+  getMyRegularizations: "uwm_hrms_mobile.api.get_my_regularizations",
+  requestLeaveCancellation: "uwm_hrms_mobile.api.request_leave_cancellation",
+  requestLateEarlyCancellation: "uwm_hrms_mobile.api.request_late_early_cancellation",
+  getPendingCancellations: "uwm_hrms_mobile.api.get_pending_cancellations",
+  decideLeaveCancellation: "uwm_hrms_mobile.api.decide_leave_cancellation",
+  decideLateEarlyCancellation: "uwm_hrms_mobile.api.decide_late_early_cancellation",
+  requestOnDuty: "uwm_hrms_mobile.api.request_on_duty",
+  getMyOnDuty: "uwm_hrms_mobile.api.get_my_on_duty",
+  getPendingOnDuty: "uwm_hrms_mobile.api.get_pending_on_duty",
+  decideOnDuty: "uwm_hrms_mobile.api.decide_on_duty",
+  // 10 Dec 2026: mark the day(s) of a Leave / Late-Early / On Duty request (Present, Half Day, Absent, Late Coming, Early Going)
+  decideRequestDay: "uwm_hrms_mobile.api.decide_request_day",
+  // 10 Dec 2026: phone binding - Dept Head / HR approve a new phone
+  getPendingPhoneRequests: "uwm_hrms_mobile.api.get_pending_phone_requests",
+  decidePhoneRequest: "uwm_hrms_mobile.api.decide_phone_request"
+} as const;
+
+type Params = Record<string, unknown>;
+
+const FALLBACK_ERROR = "Something went wrong. Please try again.";
+
+declare global {
+  interface Window {
+    frappe?: { csrf_token?: string };
+  }
+}
+
+export async function call<T = any>(method: string, params: Params = {}): Promise<T> {
+  const form = new FormData();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) form.append(key, typeof value === "object" ? JSON.stringify(value) : String(value));
+  });
+
+  const response = await fetch(`/api/method/${method}`, {
+    method: "POST",
+    credentials: "include",
+    headers: window.frappe?.csrf_token ? { "X-Frappe-CSRF-Token": window.frappe.csrf_token } : {},
+    body: form
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(cleanErrorMessage(data) || response.statusText || FALLBACK_ERROR);
+  }
+  const payload = data.message ?? data;
+  if (payload && typeof payload === "object" && (payload.ok === false || payload.success === false)) {
+    throw new Error(cleanErrorMessage(payload));
+  }
+  return payload;
+}
+
+export async function uploadFile(file: File): Promise<string> {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("is_private", "1");
+  const response = await fetch("/api/method/upload_file", {
+    method: "POST",
+    credentials: "include",
+    headers: window.frappe?.csrf_token ? { "X-Frappe-CSRF-Token": window.frappe.csrf_token } : {},
+    body: form
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(cleanErrorMessage(data) || response.statusText || FALLBACK_ERROR);
+  }
+  const fileUrl = data.message?.file_url;
+  if (!fileUrl) throw new Error("Upload failed. Please try again.");
+  return fileUrl;
+}
+
+export async function logout() {
+  const response = await fetch("/api/method/logout", {
+    method: "POST",
+    credentials: "include",
+    headers: window.frappe?.csrf_token ? { "X-Frappe-CSRF-Token": window.frappe.csrf_token } : {}
+  });
+  if (!response.ok) {
+    await fetch("/?cmd=web_logout", { credentials: "include" }).catch(() => undefined);
+  }
+}
+
+export function cleanErrorMessage(error: unknown): string {
+  const raw = normalizeError(error);
+  if (!raw) return FALLBACK_ERROR;
+  if (raw.includes("No Employee is mapped") || raw.includes("Employee is mapped")) {
+    return "Employee not linked to current user.";
+  }
+  if (raw.includes("TypeError") && raw.includes("mark_attendance")) {
+    return "Unable to create Employee Checkin. Please contact admin.";
+  }
+  // Only treat genuine backend permission denials as such. Do NOT flatten
+  // device-location/GPS messages (e.g. "enable location", "allow access") into
+  // an account-permission error — that misled users into thinking their
+  // account/employee lacked permission when GPS simply failed.
+  {
+    const lower = raw.toLowerCase();
+    const isLocationMessage = lower.includes("location") || lower.includes("gps");
+    const isBackendPermission =
+      lower.includes("not permitted") ||
+      lower.includes("do not have permission") ||
+      lower.includes("insufficient permission") ||
+      lower.includes("permissionerror");
+    if (isBackendPermission && !isLocationMessage) {
+      return "You do not have permission.";
+    }
+  }
+  if (raw.includes("Traceback") || raw.includes("_server_messages")) return FALLBACK_ERROR;
+  return raw.replace(/^frappe\.exceptions\.[A-Za-z]+:\s*/, "").trim() || FALLBACK_ERROR;
+}
+
+function normalizeError(error: unknown): string {
+  if (!error) return "";
+  if (typeof error === "string") return parseServerMessages(error);
+  if (error instanceof Error) return parseServerMessages(error.message);
+  if (typeof error === "object") {
+    const value = error as any;
+    return parseServerMessages(value.message || value._server_messages || value.exception || value.error || "");
+  }
+  return String(error);
+}
+
+function parseServerMessages(value: unknown): string {
+  if (!value) return "";
+  if (typeof value !== "string") {
+    if (typeof value === "object") return parseServerMessages((value as any).message || (value as any).title || "");
+    return String(value);
+  }
+  let text = value.trim();
+  for (let i = 0; i < 2; i += 1) {
+    if (!text || !["[", "{"].includes(text[0])) break;
+    try {
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) {
+        text = parsed.map((item) => parseServerMessages(item)).filter(Boolean).join(" ");
+      } else {
+        text = parseServerMessages(parsed.message || parsed.title || parsed._server_messages || "");
+      }
+    } catch {
+      break;
+    }
+  }
+  return text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
