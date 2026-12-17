@@ -479,12 +479,13 @@ export default function App() {
 
   const loadViewData = async (next: View) => {
     if (ADMIN_VIEWS.has(next) && !caps.can_view_admin) return;
-    if (next === "dashboard") setDashboard(await call(API.getDashboard));
+    // UWM: HR / admin users may have no Employee record - then there is no personal dashboard / profile to load
+    if (next === "dashboard") setDashboard(caps.can_mark_attendance ? await call(API.getDashboard) : null);
     if (next === "attendance") {
       const status = await call(API.getTodayAttendanceStatus);
       setAdminData((prev: any) => ({ ...prev, attendanceStatus: status }));
     }
-    if (next === "history") setHistory(await call(API.getAttendanceHistory));
+    if (next === "history") setHistory(caps.can_mark_attendance ? await call(API.getAttendanceHistory) : null);   // UWM: admin without own Employee
     if (next === "leave") {
       const calls: Promise<any>[] = [call(API.getLeaveTypes), call(API.getLeaveDashboard), call(API.getMyLeaves)];
       if (caps.can_view_admin) calls.push(call(API.getEmployeeList));
@@ -515,10 +516,10 @@ export default function App() {
       const mine = await call(API.getMyRegularizations);
       setMyRegularizations({ regularizations: mine.regularizations || [], needs_reason: mine.needs_reason || [] });
     }
-    if (next === "profile") setProfile((await call(API.getEmployeeProfile)).employee_profile);
+    if (next === "profile") setProfile(caps.can_mark_attendance ? (await call(API.getEmployeeProfile)).employee_profile : null);
     if (next === "notifications") setNotifications((await call(API.getNotifications)).notifications || []);
     if (next === "admin") {
-      setDashboard(await call(API.getDashboard));
+      setDashboard(caps.can_mark_attendance ? await call(API.getDashboard) : null);
       try {
         const ol = await call(API.getOnLeaveToday);
         setAdminData((prev: any) => ({ ...prev, onLeave: ol.on_leave || [], onLeaveCount: ol.count ?? (ol.on_leave || []).length }));
@@ -1680,6 +1681,8 @@ function AttendanceCalendar({ caps, flash, onEmployee }: any) {
   }, [canPick]);
   useEffect(() => {
     let cancelled = false;
+    // UWM: an admin with no Employee record of their own picks an employee first (there is no "my attendance")
+    if (!employee && !caps?.can_mark_attendance) { setData(null); setLoading(false); return; }
     setLoading(true);
     call(API.getAttendanceCalendar, { month, employee })
       .then((r: any) => { if (!cancelled) setData(r); })
@@ -1717,7 +1720,7 @@ function AttendanceCalendar({ caps, flash, onEmployee }: any) {
   };
   return <>
     {canPick && <Select label="Employee" icon="user" value={employee} onChange={(v: string) => setEmployee(v)}
-      options={[{ value: "", label: "My attendance", description: "" }, ...employees.map((e: any) => ({ value: e.name, label: e.label || e.employee_name || e.name, description: e.description || e.name }))]} />}
+      options={[(caps?.can_mark_attendance ? { value: "", label: "My attendance", description: "" } : { value: "", label: "Select employee", description: "" }), ...employees.map((e: any) => ({ value: e.name, label: e.label || e.employee_name || e.name, description: e.description || e.name }))]} />}
     <div className="card" style={{ marginTop: canPick ? 12 : 0 }}>
       <div className="acal-nav">
         <button type="button" aria-label="Previous month" onClick={() => shiftMonth(-1)}>‹</button>
