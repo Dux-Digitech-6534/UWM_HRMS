@@ -4563,11 +4563,12 @@ def _stage_approver_emails(status, employee_doc, name=None):
 	"""The single next-approver recipient list for a pending status."""
 	if employee_doc and _sole_approver(employee_doc.name, name) and status in (APPROVAL_STATUSES["pending_dept_head"], APPROVAL_STATUSES["pending_md"], APPROVAL_STATUSES["pending_hr"], APPROVAL_STATUSES["pending_admin"]):
 		return [_sole_approver(employee_doc.name, name)]
+	# 17 Dec 2026 (UWM): no approval ever goes to the MD - Department Head, then HR. No Dept Head / an old MD-stage leave -> HR.
 	if status == APPROVAL_STATUSES["pending_dept_head"]:
 		e = _employee_dept_head_email(employee_doc)
-		return [e] if e else _md_emails()
+		return [e] if e else _hr_emails_no_md()
 	if status == APPROVAL_STATUSES["pending_md"]:
-		return _md_emails()
+		return _hr_emails_no_md()
 	if status in (APPROVAL_STATUSES["pending_hr"], APPROVAL_STATUSES["pending_admin"]):
 		return _hr_emails_no_md()   # 12 Dec 2026: the MD does not get the HR stage mails
 	return []
@@ -4637,9 +4638,9 @@ def _stage_approver_user(status, employee_doc, name=None):
 	if employee_doc and _sole_approver(employee_doc.name, name) and status in (APPROVAL_STATUSES["pending_dept_head"], APPROVAL_STATUSES["pending_md"], APPROVAL_STATUSES["pending_hr"], APPROVAL_STATUSES["pending_admin"]):
 		return _sole_approver(employee_doc.name, name)
 	if status == APPROVAL_STATUSES["pending_dept_head"]:
-		return _employee_dept_head_email(employee_doc)
+		return _employee_dept_head_email(employee_doc) or _stage_user_for_role("UWM HRMS HR")   # UWM: no Dept Head -> HR, never the MD
 	if status == APPROVAL_STATUSES["pending_md"]:
-		return _stage_user_for_role("UWM HRMS Owner")
+		return _stage_user_for_role("UWM HRMS HR")   # UWM: no MD stage
 	if status in (APPROVAL_STATUSES["pending_hr"], APPROVAL_STATUSES["pending_admin"]):
 		return _stage_user_for_role("UWM HRMS HR")
 	return None
@@ -5022,15 +5023,13 @@ def _my_approvers(employee_doc):
 		dh_name = _names_text([dh]) if dh else ""
 		hr = _names_text(_hr_emails(), 2)
 		md = _names_text(_md_emails(), 1)
-		dh_is_md = bool(dh) and dh.lower() in {e.lower() for e in _md_emails()}
-		direct = _bool(employee_doc.get("custom_reports_direct_to_owner")) or not dh
-		first = (dh_name + " (MD)") if dh_is_md else (md + " (MD)" if direct else dh_name)
 		od = _names_text(_od_approver_emails()) if _od_np26_employee(employee_doc.name) else (
 			dh_name if _od_final_dept_head(employee_doc) else " → ".join(x for x in (dh_name, "HR") if x))
 		return {
 			"dept_head": dh_name, "md": md, "hr": hr,
-			"leave": " → ".join(x for x in (first, "" if (dh_is_md or direct) else "MD", "HR") if x),
-			"late_early": " → ".join(x for x in (dh_name or md, "HR") if x),
+			# 17 Dec 2026: UWM has NO MD stage - every request goes Department Head -> HR (no Dept Head: straight to HR)
+			"leave": " → ".join(x for x in (dh_name, "HR") if x),
+			"late_early": " → ".join(x for x in (dh_name, "HR") if x),
 			"on_duty": od,
 			"regularization": ("HR" + (" (" + hr + ")" if hr else "")) if _regularization_to_hr(employee_doc) else dh_name + " (Department Head)",
 		}
@@ -6894,8 +6893,12 @@ def _leave_stage_actor(status, user, employee_doc, name=None):
 		return None
 	if status == APPROVAL_STATUSES["pending_dept_head"] and employee_doc and _is_dept_head_of(user, employee_doc):
 		return "Department Head", False
-	if status == APPROVAL_STATUSES["pending_md"] and _is_workflow_md(user):
-		return "MD", False
+	# 17 Dec 2026 (UWM): no MD stage. A leave at the Dept Head stage whose employee has no Dept Head, or an old MD-stage leave,
+	# is decided by HR (final) - the MD never approves.
+	if status == APPROVAL_STATUSES["pending_dept_head"] and employee_doc and not _employee_dept_head_email(employee_doc) and _is_workflow_hr(user):
+		return "HR", True
+	if status == APPROVAL_STATUSES["pending_md"] and _is_workflow_hr(user):
+		return "HR", True
 	if status in (APPROVAL_STATUSES["pending_hr"], APPROVAL_STATUSES["pending_admin"]) and _is_workflow_hr(user):
 		return "HR", True
 	return None
