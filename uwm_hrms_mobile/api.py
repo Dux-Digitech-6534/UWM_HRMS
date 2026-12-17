@@ -353,6 +353,10 @@ def _get_current_employee():
 
 
 def _require_employee(employee=None):
+	# UWM (17 Dec 2026): HR / admin users may have no Employee record of their own - they can still open an employee
+	if employee and _is_admin() and _in_hod_scope(employee) and frappe.db.exists("Employee", employee) and \
+			not frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"}, "name"):
+		return frappe.get_doc("Employee", employee)
 	current = _get_current_employee()
 	if employee and employee != current.name and not (_is_admin() and _in_hod_scope(employee)):
 		frappe.throw(_("Not permitted for this employee"), frappe.PermissionError)
@@ -2299,7 +2303,7 @@ def capabilities():
 	return {
 		"can_mark_attendance": has_employee,
 		"can_apply_leave": has_employee,
-		"can_apply_late_early": has_employee,
+		"can_apply_late_early": bool(has_employee and _get_active_policy()),   # UWM: needs a shift policy (none = no late / early rules)
 		"can_request_regularization": has_employee,
 		"can_apply_on_duty": has_employee,
 		"can_approve_on_duty": _can_access_admin() or _od_is_approver(),
