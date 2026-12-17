@@ -50,13 +50,8 @@ export function IconSprite() {
 // UWM brand mark: the leaf-check - a white leaf (clean city) with a green tick (attendance done).
 // Rendered inside the green .mark / .login-mark tile.
 export function BrandMark() {
-  return (
-    <svg viewBox="0 0 512 512" aria-hidden="true">
-      <path d="M392 120c-178 0-276 92-268 236v36h36c150 4 236-92 232-272z" fill="#FFFFFF" />
-      <path d="M120 404l60-60" stroke="#FFFFFF" strokeWidth={26} strokeLinecap="round" />
-      <path d="M196 282l46 46 92-104" fill="none" stroke="#0F8A52" strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  // UWM logo (green recycle mark), shown on a white tile
+  return <img src="/assets/uwm_hrms_mobile/uwm-logo-256.png" alt="UWM" />;
 }
 
 export function Ic({ name, style, className = "ic" }: { name: string; style?: CSSProperties; className?: string }) {

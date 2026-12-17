@@ -191,7 +191,7 @@ class EmployeePunchSummaryPage {
 				<div class="eps-shell">
 					<header class="eps-heading">
 						<div class="eps-brand">
-							<span class="eps-brand-mark" style="display:grid;place-items:center;background:linear-gradient(150deg,#06301F,#0E6B43 55%,#1DB46A);border-color:transparent"><svg viewBox="0 0 512 512" width="26" height="26" aria-label="UWM HRMS"><path d="M392 120c-178 0-276 92-268 236v36h36c150 4 236-92 232-272z" fill="#FFFFFF"/><path d="M120 404l60-60" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/><path d="M196 282l46 46 92-104" fill="none" stroke="#0F8A52" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+							<img class="eps-brand-mark" src="/assets/uwm_hrms_mobile/uwm-logo-256.png" alt="UWM" />
 							<div>
 								<p class="eps-eyebrow">${__("People Analytics")}</p>
 								<h1 class="eps-title">${__("Employee Punch Summary")}</h1>

@@ -8,7 +8,7 @@ A separate copy of the JEW HRMS mobile app with the JEW HR Rules Center rules sw
 | What | Link |
 |---|---|
 | Mobile app (browser / inside the APK) | https://uwmerp.duxdigitech.in/uwm-hrms/m |
-| Android APK (v1.0.0) | https://uwmerp.duxdigitech.in/assets/uwm_hrms_mobile/apk/UWM-HRMS-v1.0.0.apk |
+| Android APK (v1.0.1) | https://uwmerp.duxdigitech.in/assets/uwm_hrms_mobile/apk/UWM-HRMS-v1.0.1.apk |
 | ERP Desk (HR, Punch audit, dashboards) | https://uwmerp.duxdigitech.in/desk |
 
 The APK is a thin Capacitor shell (`com.duxdigitech.uwmhrms`) that opens the mobile app URL, so app updates on the

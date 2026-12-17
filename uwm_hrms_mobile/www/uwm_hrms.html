@@ -13,7 +13,7 @@
 		.static-preloader-card h1{margin:8px 0 0;font-size:28px;line-height:1;font-weight:780;background:linear-gradient(90deg,#0F8A52,#16A862 55%,#0B8F6A);-webkit-background-clip:text;background-clip:text;color:transparent}
 		.static-preloader-card p{margin:0;color:#5B6B63;font-size:13.5px}
 		.static-spinner{width:28px;height:28px;border-radius:50%;border:3px solid #D5E0D9;border-top-color:#0F8A52;animation:static-spin .8s linear infinite}
-		.uwm-mark{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(150deg,#06301F,#0E6B43 55%,#1DB46A);box-shadow:0 12px 28px rgba(14,107,67,.35)}
+		.uwm-mark{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#FFFFFF;border:1px solid #E2EAE5;box-shadow:0 12px 28px rgba(6,48,31,.16)}
 		@keyframes static-spin{to{transform:rotate(360deg)}}
 		@media (prefers-color-scheme: dark){body{background:#07130D}.static-preloader{background:linear-gradient(180deg,#0E1F16,#07130D);color:#E3EFE8}.static-preloader-card{background:rgba(11,26,18,.92);border-color:#1A3326;box-shadow:0 18px 48px rgba(0,0,0,.46)}.static-preloader-card p{color:#9DB5A8}.static-spinner{border-color:#21402F;border-top-color:#34C77B}}
 	</style>
@@ -29,7 +29,7 @@
 	<div id="root">
 		<div class="static-preloader" data-static-preloader>
 			<div class="static-preloader-card">
-				<div class="uwm-mark"><svg viewBox="0 0 512 512" width="38" height="38" aria-label="UWM HRMS"><path d="M392 120c-178 0-276 92-268 236v36h36c150 4 236-92 232-272z" fill="#FFFFFF"/><path d="M120 404l60-60" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/><path d="M196 282l46 46 92-104" fill="none" stroke="#0F8A52" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+				<div class="uwm-mark"><img src="/assets/uwm_hrms_mobile/uwm-logo-256.png" alt="UWM" style="width:44px;height:44px;object-fit:contain"></div>
 				<h1>UWM HRMS</h1>
 				<p>Loading secure HRMS...</p>
 				<span class="static-spinner" aria-hidden="true"></span>
