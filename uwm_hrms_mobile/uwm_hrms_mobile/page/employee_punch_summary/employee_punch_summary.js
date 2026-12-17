@@ -59,15 +59,15 @@ class EmployeePunchSummaryPage {
 		style.id = "employee-punch-summary-styles";
 		style.textContent = `
 			.employee-punch-summary-page {
-				--eps-iris: #5c4de6;
+				--eps-iris: #0F8A52;
 				--eps-iris-soft: #f0eeff;
-				--eps-cyan: #0e9c8b;
+				--eps-cyan: #0B8F6A;
 				--eps-cyan-soft: #e6f7f4;
-				--eps-bg: #f3f4f7;
+				--eps-bg: #F2F6F3;
 				--eps-surface: #ffffff;
 				--eps-text: #171821;
 				--eps-muted: #6f7280;
-				--eps-border: #e7e9ee;
+				--eps-border: #E2EAE5;
 				--eps-shadow: 0 8px 28px rgba(25, 28, 43, 0.06);
 				background: var(--eps-bg);
 				color: var(--eps-text);
@@ -81,8 +81,8 @@ class EmployeePunchSummaryPage {
 				--eps-text: #f5f5f7;
 				--eps-muted: #a4a8b4;
 				--eps-border: #2a2d38;
-				--eps-iris-soft: rgba(92, 77, 230, 0.18);
-				--eps-cyan-soft: rgba(14, 156, 139, 0.16);
+				--eps-iris-soft: rgba(15,138,82, 0.18);
+				--eps-cyan-soft: rgba(11,143,106, 0.16);
 				--eps-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
 			}
 			.employee-punch-summary-page * { box-sizing: border-box; }
@@ -106,18 +106,18 @@ class EmployeePunchSummaryPage {
 			.eps-filters { display: grid; grid-template-columns: minmax(170px, .8fr) minmax(170px, .8fr) minmax(280px, 1.4fr); gap: 12px; padding: 17px 18px 14px; margin-bottom: 16px; overflow: visible; z-index: 5; }
 			.eps-filter .control-label, .eps-custom-label { display: block; color: var(--eps-muted); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
 			.eps-filter .form-control { min-height: 36px; border-color: var(--eps-border); border-radius: 9px; background: var(--eps-surface); color: var(--eps-text); font-size: 12px; box-shadow: none; }
-			.eps-filter .form-control:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(92, 77, 230, .11); }
+			.eps-filter .form-control:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(15,138,82, .11); }
 			.eps-filter .help-box { display: none; }
 			.eps-custom-input { position: relative; }
 			.eps-custom-input > svg { position: absolute; left: 11px; top: 9px; z-index: 1; color: var(--eps-muted); pointer-events: none; }
 			.eps-date-input { width: 100%; min-height: 36px; padding: 7px 10px 7px 37px; border: 1px solid var(--eps-border); border-radius: 9px; outline: 0; background: var(--eps-surface); color: var(--eps-text); font-family: "JetBrains Mono", Consolas, monospace; font-size: 11.5px; font-weight: 570; color-scheme: light; }
 			[data-theme="dark"] .eps-date-input { color-scheme: dark; }
 			.eps-date-input:hover { border-color: #cfd2dc; }
-			.eps-date-input:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(92, 77, 230, .11); }
+			.eps-date-input:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(15,138,82, .11); }
 			.eps-required-mark { color: #e5484d; }
 			.eps-employee-picker { position: relative; min-width: 0; }
 			.eps-employee-input { width: 100%; min-height: 36px; padding: 7px 64px 7px 37px; border: 1px solid var(--eps-border); border-radius: 9px; outline: 0; background: var(--eps-surface); color: var(--eps-text); font-size: 12px; }
-			.eps-employee-input:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(92, 77, 230, .11); }
+			.eps-employee-input:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(15,138,82, .11); }
 			.eps-employee-actions { position: absolute; top: 5px; right: 6px; display: flex; align-items: center; gap: 2px; }
 			.eps-field-icon-btn { display: none; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--eps-muted); cursor: pointer; }
 			.eps-field-icon-btn:hover { background: var(--eps-iris-soft); color: var(--eps-iris); }
@@ -132,7 +132,7 @@ class EmployeePunchSummaryPage {
 			.eps-search-wrap { position: relative; }
 			.eps-search-wrap svg { position: absolute; left: 11px; top: 9px; color: var(--eps-muted); pointer-events: none; }
 			.eps-search { width: 100%; min-height: 36px; padding: 7px 34px 7px 36px; border: 1px solid var(--eps-border); border-radius: 9px; outline: 0; background: var(--eps-surface); color: var(--eps-text); font-size: 12px; }
-			.eps-search:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(92, 77, 230, .11); }
+			.eps-search:focus { border-color: var(--eps-iris); box-shadow: 0 0 0 3px rgba(15,138,82, .11); }
 			.eps-clear-search { position: absolute; right: 7px; top: 5px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--eps-muted); font-size: 18px; cursor: pointer; display: none; }
 			.eps-clear-search:hover { background: var(--eps-iris-soft); color: var(--eps-iris); }
 			.eps-meta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 1px; color: var(--eps-muted); font-size: 11px; }
@@ -191,7 +191,7 @@ class EmployeePunchSummaryPage {
 				<div class="eps-shell">
 					<header class="eps-heading">
 						<div class="eps-brand">
-							<img class="eps-brand-mark" src="/assets/uwm_hrms_mobile/dux-logo.png" alt="DUX" />
+							<span class="eps-brand-mark" style="display:grid;place-items:center;background:linear-gradient(150deg,#06301F,#0E6B43 55%,#1DB46A);border-color:transparent"><svg viewBox="0 0 512 512" width="26" height="26" aria-label="UWM HRMS"><path d="M392 120c-178 0-276 92-268 236v36h36c150 4 236-92 232-272z" fill="#FFFFFF"/><path d="M120 404l60-60" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/><path d="M196 282l46 46 92-104" fill="none" stroke="#0F8A52" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 							<div>
 								<p class="eps-eyebrow">${__("People Analytics")}</p>
 								<h1 class="eps-title">${__("Employee Punch Summary")}</h1>
